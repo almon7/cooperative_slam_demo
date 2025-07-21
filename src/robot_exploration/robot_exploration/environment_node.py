@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+from geometry_msgs.msg import Point
 
 import rclpy
 from rclpy.node import Node
@@ -161,15 +162,17 @@ class EnvironmentNode(Node):
             marker.action = Marker.ADD
             
             # Add wall endpoints
-            p1 = marker.points.append()
-            p1.x = wall[0][0]
-            p1.y = wall[0][1]
+            p1 = Point()
+            p1.x = float(wall[0][0])
+            p1.y = float(wall[0][1])
             p1.z = 0.0
+            marker.points.append(p1)
             
-            p2 = marker.points.append()
-            p2.x = wall[1][0]
-            p2.y = wall[1][1]
+            p2 = Point()
+            p2.x = float(wall[1][0])
+            p2.y = float(wall[1][1])
             p2.z = 0.0
+            marker.points.append(p2)
             
             marker.scale.x = 0.1  # Line width
             marker.color.r = 0.5
