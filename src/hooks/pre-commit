@@ -1,0 +1,14 @@
+#!/usr/bin/bash
+# This hook is used to run code checks before committing.
+
+# To use this hook, run the following:
+# cp src/hooks/pre-commit .git/hooks/pre-commit
+# chmod +x .git/hooks/pre-commit
+
+# To override this hook, run the following:
+# git commit --no-verify
+
+echo "Pre-commit hook: Running code checks and tests"
+
+docker compose exec -T app /bin/bash /workspace/src/scripts/code-checks.sh &&
+docker compose exec -T app /bin/bash /workspace/src/scripts/run-tests.sh
