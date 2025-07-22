@@ -62,7 +62,7 @@ class EnvironmentNode(Node):
         
         self.get_logger().info('Environment node initialized')
     
-    def line_intersection(self, p1, p2, p3, p4):
+    def line_intersection(self, p1: tuple, p2: tuple, p3: tuple, p4: tuple) -> tuple | None:
         """Check if line segments (p1,p2) and (p3,p4) intersect"""
         x1, y1 = p1
         x2, y2 = p2
@@ -83,11 +83,12 @@ class EnvironmentNode(Node):
         
         return None
     
-    def cast_ray(self, origin, angle, max_range):
+    def cast_ray(self, origin: tuple, angle: float, max_range: float) -> float:
         """Cast a ray from origin at given angle and return distance to nearest obstacle"""
-        end_x = origin[0] + max_range * np.cos(angle)
-        end_y = origin[1] + max_range * np.sin(angle)
-        ray_end = (end_x, end_y)
+        ray_end = (
+            origin[0] + max_range * np.cos(angle),
+            origin[1] + max_range * np.sin(angle)
+        )
         
         min_distance = max_range
         
@@ -100,7 +101,7 @@ class EnvironmentNode(Node):
         
         return min_distance
     
-    def simulate_lidar_for_robot(self, robot_pose):
+    def simulate_lidar_for_robot(self, robot_pose: PoseStamped) -> LaserScan:
         """Simulate lidar scan for a robot at given pose"""
         if not robot_pose:
             return None
@@ -135,7 +136,7 @@ class EnvironmentNode(Node):
         scan.ranges = ranges
         return scan
     
-    def simulate_lidar(self):
+    def simulate_lidar(self) -> None:
         """Simulate and publish lidar data for both robots"""
         # Robot 1
         scan1 = self.simulate_lidar_for_robot(self.robot1_pose)
@@ -147,7 +148,7 @@ class EnvironmentNode(Node):
         if scan2:
             self.lidar_pub_2.publish(scan2)
     
-    def publish_environment(self):
+    def publish_environment(self) -> None:
         """Publish environment visualization markers"""
         marker_array = MarkerArray()
         
@@ -184,7 +185,7 @@ class EnvironmentNode(Node):
         
         self.env_viz_pub.publish(marker_array)
 
-def main(args=None):
+def main(args=None) -> None:
     rclpy.init(args=args)
     
     environment_node = EnvironmentNode()

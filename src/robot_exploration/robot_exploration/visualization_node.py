@@ -6,7 +6,7 @@ from geometry_msgs.msg import PoseStamped
 from visualization_msgs.msg import MarkerArray, Marker
 
 class VisualizationNode(Node):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__('visualization_node')
         
         # Publishers
@@ -29,7 +29,7 @@ class VisualizationNode(Node):
         
         self.get_logger().info('Visualization node initialized')
     
-    def create_robot_marker(self, robot_id, pose):
+    def create_robot_marker(self, robot_id: int, pose: PoseStamped) -> Marker:
         """Create a marker for robot visualization"""
         if not pose:
             return None
@@ -62,7 +62,7 @@ class VisualizationNode(Node):
         
         return marker
     
-    def publish_robot_markers(self):
+    def publish_robot_markers(self) -> None:
         """Publish robot visualization markers"""
         marker_array = MarkerArray()
         
@@ -79,7 +79,7 @@ class VisualizationNode(Node):
         if marker_array.markers:
             self.robot_viz_pub.publish(marker_array)
 
-def main(args=None):
+def main(args=None) -> None:
     rclpy.init(args=args)
     
     visualization_node = VisualizationNode()

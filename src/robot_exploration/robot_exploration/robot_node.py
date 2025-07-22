@@ -11,7 +11,7 @@ import math
 from typing import List, Tuple
 
 class RobotNode(Node):
-    def __init__(self, robot_id: int):
+    def __init__(self, robot_id: int) -> None:
         super().__init__(f'robot_{robot_id}')
         
         self.robot_id = robot_id
@@ -60,7 +60,7 @@ class RobotNode(Node):
         self.pose_timer = self.create_timer(0.05, self.publish_pose)
         
         # Storage for detected obstacles
-        self.obstacle_points = []
+        self.obstacle_points: list = []
         
         self.get_logger().info(f'Robot {robot_id} initialized at position {self.position}')
     
@@ -126,7 +126,7 @@ class RobotNode(Node):
         
         return total_force[0], total_force[1]
     
-    def control_loop(self):
+    def control_loop(self) -> None:
         """Main control loop using potential fields"""
         # Calculate potential field forces
         fx, fy = self.calculate_potential_field()
@@ -162,7 +162,7 @@ class RobotNode(Node):
         # Publish velocity command
         self.vel_pub.publish(vel_msg)
     
-    def publish_pose(self):
+    def publish_pose(self) -> None:
         """Publish current robot pose"""
         pose_msg = PoseStamped()
         pose_msg.header.stamp = self.get_clock().now().to_msg()
@@ -177,7 +177,7 @@ class RobotNode(Node):
         
         self.pose_pub.publish(pose_msg)
     
-    def publish_detected_points(self):
+    def publish_detected_points(self) -> None:
         """Publish detected obstacle points for visualization"""
         marker_array = MarkerArray()
         
@@ -205,7 +205,7 @@ class RobotNode(Node):
         
         self.detected_points_pub.publish(marker_array)
 
-def main(args=None):
+def main(args=None) -> None:
     rclpy.init(args=args)
     
     # Get robot ID from command line or default to 1
