@@ -2,6 +2,7 @@ FROM ros:humble-ros-base
 
 # Install dependencies
 RUN apt-get update && apt-get install -y \
+    python3-venv \
     python3-pip \
     python3-colcon-common-extensions \
     ros-humble-rviz2 \
@@ -18,14 +19,24 @@ RUN groupadd -g ${GID} usergroup && \
 USER user
 
 # Create workspace
-WORKDIR /workspace
+WORKDIR /src
+
+ENV VENV_PATH=/home/user/venv
+RUN python3 -m venv $VENV_PATH
+ENV PATH="$VENV_PATH/bin:$PATH"
+
+# Upgrade pip in the virtual environment
+RUN pip install --upgrade pip
 
 # Copy requirements and install dependencies
 COPY --chown=usergroup:user ./requirements.txt requirements.txt
+RUN pip3 install -r requirements.txt
 
 # Copy source files
 COPY --chown=usergroup:user src/ /src
 
+ENV PATH="/home/user/.local/bin:${PATH}"
+ENV PYTHONPATH="${PYTHONPATH}:/src"
 
 # Build the workspace
 RUN /bin/bash -c "source /opt/ros/humble/setup.bash && \
