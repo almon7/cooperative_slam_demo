@@ -1,4 +1,3 @@
-xhost +local:docker
 source /opt/ros/humble/setup.bash
 colcon build --packages-select robot_exploration
 source install/setup.bash
