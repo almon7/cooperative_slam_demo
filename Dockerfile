@@ -11,15 +11,21 @@ RUN apt-get update && apt-get install -y \
     python3-matplotlib \
     && rm -rf /var/lib/apt/lists/*
 
+ARG UID=1001
+ARG GID=1002
+RUN groupadd -g ${GID} usergroup && \
+    useradd -m -u ${UID} --gid ${GID} user
+USER user
+
 # Create workspace
 WORKDIR /workspace
 
-# Copy source files
-COPY src/ .src/
+# Copy requirements and install dependencies
+COPY --chown=usergroup:user ./requirements.txt requirements.txt
 
-# Install Python packages
-COPY ./requirements.txt ./requirements.txt
-RUN pip3 install -r ./requirements.txt
+# Copy source files
+COPY --chown=usergroup:user src/ /src
+
 
 # Build the workspace
 RUN /bin/bash -c "source /opt/ros/humble/setup.bash && \
