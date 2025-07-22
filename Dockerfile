@@ -16,7 +16,6 @@ WORKDIR /workspace
 
 # Copy source files
 COPY src/ .src/
-COPY launch/ ./launch/
 
 # Install Python packages
 COPY ./requirements.txt ./requirements.txt

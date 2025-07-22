@@ -10,8 +10,7 @@ services:
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - ./src:/workspace/src:rw
-      - ./launch:/workspace/launch:rw
     network_mode: host
     stdin_open: true
     tty: true
-    command: /bin/bash -c "source /opt/ros/humble/setup.bash && colcon build --packages-select robot_exploration && source install/setup.bash && ros2 launch /workspace/launch/exploration.launch.py"
+    command: /bin/bash -c "source /opt/ros/humble/setup.bash && colcon build --packages-select robot_exploration && source install/setup.bash && ros2 launch robot_exploration exploration.launch.py"
