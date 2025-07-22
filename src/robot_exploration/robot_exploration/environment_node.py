@@ -7,7 +7,6 @@ from sensor_msgs.msg import LaserScan
 from geometry_msgs.msg import PoseStamped
 from visualization_msgs.msg import MarkerArray, Marker
 import numpy as np
-import math
 
 class EnvironmentNode(Node):
     def __init__(self):

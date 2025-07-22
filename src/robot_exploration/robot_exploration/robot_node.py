@@ -2,13 +2,11 @@
 
 import rclpy
 from rclpy.node import Node
-from geometry_msgs.msg import Twist, PoseStamped, PointStamped
+from geometry_msgs.msg import Twist, PoseStamped
 from sensor_msgs.msg import LaserScan
 from visualization_msgs.msg import MarkerArray, Marker
-from std_msgs.msg import Header
 import numpy as np
-import math
-from typing import List, Tuple
+from typing import Tuple
 
 class RobotNode(Node):
     def __init__(self, robot_id: int) -> None:
