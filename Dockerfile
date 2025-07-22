@@ -46,4 +46,8 @@ RUN /bin/bash -c "source /opt/ros/humble/setup.bash && \
 RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
 RUN echo "source /workspace/install/setup.bash" >> ~/.bashrc
 
+# Add aliases for formatting and code checks:
+RUN echo "alias format='/src/scripts/format.sh'" >> ~/.bashrc
+RUN echo "alias check='/src/scripts/code-checks.sh'" >> ~/.bashrc
+
 ENTRYPOINT ["bash", "./src/scripts/entrypoint.sh"]
