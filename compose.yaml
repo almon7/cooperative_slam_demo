@@ -8,8 +8,8 @@ services:
       - QT_X11_NO_MITSHM=1
       - ROS_DOMAIN_ID=42
     volumes:
-      - /tmp/.X11-unix:/tmp/.X11-unix:rw
-      - ./src:/workspace/src:rw
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ./src:/src
     network_mode: host
     stdin_open: true
     tty: true
