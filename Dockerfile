@@ -29,4 +29,4 @@ RUN /bin/bash -c "source /opt/ros/humble/setup.bash && \
 RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
 RUN echo "source /workspace/install/setup.bash" >> ~/.bashrc
 
-CMD ["/bin/bash"]
+ENTRYPOINT ["bash", "./src/scripts/entrypoint.sh"]

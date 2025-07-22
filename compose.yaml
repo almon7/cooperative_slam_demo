@@ -13,4 +13,3 @@ services:
     network_mode: host
     stdin_open: true
     tty: true
-    command: /bin/bash -c "source /opt/ros/humble/setup.bash && colcon build --packages-select robot_exploration && source install/setup.bash && ros2 launch robot_exploration exploration.launch.py"
