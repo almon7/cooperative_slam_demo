@@ -39,12 +39,10 @@ ENV PATH="/home/user/.local/bin:${PATH}"
 ENV PYTHONPATH="${PYTHONPATH}:/workspace/src"
 
 # Build the workspace
-RUN /bin/bash -c "source /opt/ros/humble/setup.bash && \
-    colcon build --packages-select robot_exploration"
+RUN colcon build --symlink-install
 
 # Source the workspace
 RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
-RUN echo "source /workspace/install/setup.bash" >> ~/.bashrc
 
 # Add aliases for formatting and code checks:
 RUN echo "alias format='src/scripts/format.sh'" >> ~/.bashrc
