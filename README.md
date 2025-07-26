@@ -20,7 +20,9 @@ Getting Started on a linux machine:
     ```sh
     echo 'xhost +local:docker' >> ~/.bashrc
     ```
-4. Then, simply run: 
+4. Add execute permission to scripts files:
+    `chmod +x ./src/scripts/*.sh`
+5. Then, simply run: 
     ```sh
     docker compose exec app bash
     ```
