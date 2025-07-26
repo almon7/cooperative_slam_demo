@@ -1,12 +1,17 @@
 services:
   app:
-    build: .
-    container_name: ros2_robot_exploration
+    build:
+      context: .
+      args:
+        UID: ${UID}
+        GID: ${GID}
     environment:
       # - DISPLAY=${DISPLAY}
       - DISPLAY=:0
       - QT_X11_NO_MITSHM=1
       - ROS_DOMAIN_ID=42
+      - UID=${UID}
+      - GID=${GID}
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
       - ./src:/src

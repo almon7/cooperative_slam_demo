@@ -12,8 +12,8 @@ RUN apt-get update && apt-get install -y \
     python3-matplotlib \
     && rm -rf /var/lib/apt/lists/*
 
-ARG UID=1001
-ARG GID=1002
+ARG UID
+ARG GID
 RUN groupadd -g ${GID} usergroup && \
     useradd -m -u ${UID} --gid ${GID} user
 USER user
