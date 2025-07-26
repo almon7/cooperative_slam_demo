@@ -58,6 +58,7 @@ class RobotNode(Node):
 
         # Storage for detected obstacles
         self.obstacle_points: list = []
+        self.lidar_data: list = []
 
         self.get_logger().info(f"Robot {robot_id} initialized at position {self.position}")
 
@@ -67,11 +68,13 @@ class RobotNode(Node):
 
         angle = msg.angle_min
         for i, distance in enumerate(msg.ranges):
-            if distance < msg.range_max and distance > msg.range_min:
+            if distance <= msg.range_max and distance > msg.range_min:
                 # Convert to world coordinates
                 x = self.position[0] + distance * np.cos(self.orientation + angle)
                 y = self.position[1] + distance * np.sin(self.orientation + angle)
-                self.obstacle_points.append((x, y))
+                if distance < self.d_obs_influence:
+                    self.obstacle_points.append((x, y))
+                self.lidar_data.append((1 if distance < msg.range_max else 0, self.orientation + angle))
             angle += msg.angle_increment
 
         # Publish detected points for visualization
@@ -84,6 +87,18 @@ class RobotNode(Node):
     def calculate_potential_field(self) -> Tuple[float, float]:
         """Calculate resulting force from potential fields"""
         total_force = np.array([0.0, 0.0])
+
+        if self.lidar_data:
+            largest_empty_area = {"width": 0, "start_angle": 0.0}
+            for i, (is_free, angle) in enumerate(self.lidar_data):
+                if not is_free:
+                    # Count consecutive empty readings
+                    count = 1
+                    while i + count < len(self.lidar_data) and not self.lidar_data[i + count][0]:
+                        count += 1
+                    largest_empty_area = max(
+                        largest_empty_area, largest_empty_area.get("width", 0), count
+                    )  # type: ignore
 
         # Attractive force towards unexplored areas (empty lidar readings)
         # For simplicity, we'll use a frontier-based approach
@@ -105,7 +120,7 @@ class RobotNode(Node):
 
             if distance < self.d_obs_influence and distance > 0:
                 direction = obs_vec / distance
-                magnitude = self.K_rep * (1 / distance - 1 / self.d_obs_influence) ** 2
+                magnitude = self.K_rep * distance
                 total_force += magnitude * direction
 
         # Repulsive force from other robot
@@ -114,7 +129,7 @@ class RobotNode(Node):
 
         if robot_distance < self.d_robot_influence and robot_distance > 0:
             direction = robot_vec / robot_distance
-            magnitude = self.K_robot * (1 / robot_distance - 1 / self.d_robot_influence) ** 2
+            magnitude = self.K_robot * robot_distance
             total_force += magnitude * direction
 
         return total_force[0], total_force[1]
