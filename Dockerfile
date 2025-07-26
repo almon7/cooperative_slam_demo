@@ -47,8 +47,8 @@ RUN colcon build --symlink-install
 RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
 
 # Add aliases for formatting and code checks:
-RUN echo "alias format='src/scripts/format.sh'" >> ~/.bashrc
-RUN echo "alias check='src/scripts/code-checks.sh'" >> ~/.bashrc
+RUN echo "alias format='/workspace/src/scripts/format.sh'" >> ~/.bashrc
+RUN echo "alias check='/workspace/src/scripts/code-checks.sh'" >> ~/.bashrc
 
 # Run the entrypoint script
 ENTRYPOINT ["bash", "src/scripts/entrypoint.sh"]
