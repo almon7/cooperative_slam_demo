@@ -19,7 +19,7 @@ RUN groupadd -g ${GID} usergroup && \
 USER user
 
 # Create workspace
-WORKDIR /src
+WORKDIR /workspace
 
 ENV VENV_PATH=/home/user/venv
 RUN python3 -m venv $VENV_PATH
@@ -29,14 +29,14 @@ ENV PATH="$VENV_PATH/bin:$PATH"
 RUN pip install --upgrade pip
 
 # Copy requirements and install dependencies
-COPY --chown=usergroup:user ./requirements.txt requirements.txt
-RUN pip3 install -r requirements.txt
+COPY --chown=usergroup:user requirements.txt src/requirements.txt
+RUN pip3 install -r src/requirements.txt
 
 # Copy source files
-COPY --chown=usergroup:user src/ /src
+COPY --chown=usergroup:user src/ src/
 
 ENV PATH="/home/user/.local/bin:${PATH}"
-ENV PYTHONPATH="${PYTHONPATH}:/src"
+ENV PYTHONPATH="${PYTHONPATH}:/workspace/src"
 
 # Build the workspace
 RUN /bin/bash -c "source /opt/ros/humble/setup.bash && \
@@ -47,7 +47,8 @@ RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
 RUN echo "source /workspace/install/setup.bash" >> ~/.bashrc
 
 # Add aliases for formatting and code checks:
-RUN echo "alias format='/src/scripts/format.sh'" >> ~/.bashrc
-RUN echo "alias check='/src/scripts/code-checks.sh'" >> ~/.bashrc
+RUN echo "alias format='src/scripts/format.sh'" >> ~/.bashrc
+RUN echo "alias check='src/scripts/code-checks.sh'" >> ~/.bashrc
 
-ENTRYPOINT ["bash", "./src/scripts/entrypoint.sh"]
+# Run the entrypoint script
+ENTRYPOINT ["bash", "src/scripts/entrypoint.sh"]

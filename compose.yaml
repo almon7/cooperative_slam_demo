@@ -14,7 +14,7 @@ services:
       - GID=${GID}
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
-      - ./src:/src
+      - ./src:/workspace/src
     network_mode: host
     stdin_open: true
     tty: true
