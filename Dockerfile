@@ -21,9 +21,10 @@ USER user
 # Create workspace
 WORKDIR /workspace
 
+# Create a virtual environment
 ENV VENV_PATH=/home/user/venv
 RUN python3 -m venv $VENV_PATH
-ENV PATH="$VENV_PATH/bin:$PATH"
+ENV PATH="${VENV_PATH}/bin:${PATH}"
 
 # Upgrade pip in the virtual environment
 RUN pip install --upgrade pip
@@ -35,6 +36,7 @@ RUN pip3 install -r src/requirements.txt
 # Copy source files
 COPY --chown=usergroup:user src/ src/
 
+# Set environment variables
 ENV PATH="/home/user/.local/bin:${PATH}"
 ENV PYTHONPATH="${PYTHONPATH}:/workspace/src"
 
