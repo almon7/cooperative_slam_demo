@@ -39,6 +39,7 @@ COPY --chown=usergroup:user src/ src/
 # Set environment variables
 ENV PATH="/home/user/.local/bin:${PATH}"
 ENV PYTHONPATH="${PYTHONPATH}:/workspace/src"
+ENV CODE_CHECKS_PATH="/workspace/src/"
 
 # Build the workspace
 RUN colcon build --symlink-install
