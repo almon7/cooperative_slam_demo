@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 
 import rclpy
-from rclpy.node import Node
 from geometry_msgs.msg import PoseStamped
-from visualization_msgs.msg import MarkerArray, Marker
+from rclpy.node import Node
+from visualization_msgs.msg import Marker, MarkerArray
 
 
 class VisualizationNode(Node):

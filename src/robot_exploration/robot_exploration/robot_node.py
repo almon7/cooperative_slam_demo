@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 import sys
-
-import rclpy
-from rclpy.node import Node
-from geometry_msgs.msg import Twist, PoseStamped
-from sensor_msgs.msg import LaserScan
-from visualization_msgs.msg import MarkerArray, Marker
-import numpy as np
 from typing import Tuple
+
+import numpy as np
+import rclpy
+from geometry_msgs.msg import PoseStamped, Twist
+from rclpy.node import Node
+from sensor_msgs.msg import LaserScan
+from visualization_msgs.msg import Marker, MarkerArray
 
 
 class RobotNode(Node):
@@ -38,17 +38,11 @@ class RobotNode(Node):
 
         # Publishers
         self.vel_pub = self.create_publisher(Twist, f"/robot_{robot_id}/cmd_vel", 10)
-        self.pose_pub = self.create_publisher(
-            PoseStamped, f"/robot_{robot_id}/pose", 10
-        )
-        self.detected_points_pub = self.create_publisher(
-            MarkerArray, f"/robot_{robot_id}/detected_points", 10
-        )
+        self.pose_pub = self.create_publisher(PoseStamped, f"/robot_{robot_id}/pose", 10)
+        self.detected_points_pub = self.create_publisher(MarkerArray, f"/robot_{robot_id}/detected_points", 10)
 
         # Subscribers
-        self.lidar_sub = self.create_subscription(
-            LaserScan, f"/robot_{robot_id}/scan", self.lidar_callback, 10
-        )
+        self.lidar_sub = self.create_subscription(LaserScan, f"/robot_{robot_id}/scan", self.lidar_callback, 10)
 
         # Subscribe to other robot's position
         other_id = 2 if robot_id == 1 else 1
@@ -65,9 +59,7 @@ class RobotNode(Node):
         # Storage for detected obstacles
         self.obstacle_points: list = []
 
-        self.get_logger().info(
-            f"Robot {robot_id} initialized at position {self.position}"
-        )
+        self.get_logger().info(f"Robot {robot_id} initialized at position {self.position}")
 
     def lidar_callback(self, msg: LaserScan):
         """Process lidar data and extract obstacle points"""
@@ -97,10 +89,7 @@ class RobotNode(Node):
         # For simplicity, we'll use a frontier-based approach
         # Attract to the furthest detected point
         if self.obstacle_points:
-            distances = [
-                np.linalg.norm(np.array(p) - self.position)
-                for p in self.obstacle_points
-            ]
+            distances = [np.linalg.norm(np.array(p) - self.position) for p in self.obstacle_points]
             furthest_idx = np.argmax(distances)
             furthest_point = np.array(self.obstacle_points[furthest_idx])
 
@@ -125,9 +114,7 @@ class RobotNode(Node):
 
         if robot_distance < self.d_robot_influence and robot_distance > 0:
             direction = robot_vec / robot_distance
-            magnitude = (
-                self.K_robot * (1 / robot_distance - 1 / self.d_robot_influence) ** 2
-            )
+            magnitude = self.K_robot * (1 / robot_distance - 1 / self.d_robot_influence) ** 2
             total_force += magnitude * direction
 
         return total_force[0], total_force[1]
@@ -155,9 +142,7 @@ class RobotNode(Node):
             while angle_error < -np.pi:
                 angle_error += 2 * np.pi
 
-            vel_msg.angular.z = np.clip(
-                angle_error * 2.0, -self.max_angular_vel, self.max_angular_vel
-            )
+            vel_msg.angular.z = np.clip(angle_error * 2.0, -self.max_angular_vel, self.max_angular_vel)
 
         # Update position (simple integration for simulation)
         dt = 0.1

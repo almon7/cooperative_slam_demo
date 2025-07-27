@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-from geometry_msgs.msg import Point
-
+import numpy as np
 import rclpy
+from geometry_msgs.msg import Point, PoseStamped
 from rclpy.node import Node
 from sensor_msgs.msg import LaserScan
-from geometry_msgs.msg import PoseStamped
-from visualization_msgs.msg import MarkerArray, Marker
-import numpy as np
+from visualization_msgs.msg import Marker, MarkerArray
 
 
 class EnvironmentNode(Node):
@@ -41,9 +39,7 @@ class EnvironmentNode(Node):
         self.lidar_pub_2 = self.create_publisher(LaserScan, "/robot_2/scan", 10)
 
         # Publishers for environment visualization
-        self.env_viz_pub = self.create_publisher(
-            MarkerArray, "/environment_markers", 10
-        )
+        self.env_viz_pub = self.create_publisher(MarkerArray, "/environment_markers", 10)
 
         # Subscribers for robot poses
         self.robot1_pose = None
@@ -70,9 +66,7 @@ class EnvironmentNode(Node):
 
         self.get_logger().info("Environment node initialized")
 
-    def line_intersection(
-        self, p1: tuple, p2: tuple, p3: tuple, p4: tuple
-    ) -> tuple | None:
+    def line_intersection(self, p1: tuple, p2: tuple, p3: tuple, p4: tuple) -> tuple | None:
         """Check if line segments (p1,p2) and (p3,p4) intersect"""
         x1, y1 = p1
         x2, y2 = p2
@@ -105,10 +99,7 @@ class EnvironmentNode(Node):
         for wall in self.walls:
             intersection = self.line_intersection(origin, ray_end, wall[0], wall[1])
             if intersection:
-                distance = np.sqrt(
-                    (intersection[0] - origin[0]) ** 2
-                    + (intersection[1] - origin[1]) ** 2
-                )
+                distance = np.sqrt((intersection[0] - origin[0]) ** 2 + (intersection[1] - origin[1]) ** 2)
                 min_distance = min(min_distance, distance)
 
         return min_distance
@@ -122,9 +113,7 @@ class EnvironmentNode(Node):
         x = robot_pose.pose.position.x
         y = robot_pose.pose.position.y
         # Simple quaternion to euler (assuming only z rotation)
-        theta = 2 * np.arctan2(
-            robot_pose.pose.orientation.z, robot_pose.pose.orientation.w
-        )
+        theta = 2 * np.arctan2(robot_pose.pose.orientation.z, robot_pose.pose.orientation.w)
 
         origin = (x, y)
 
